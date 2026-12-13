@@ -119,10 +119,12 @@ function renderDestinations(filter = activeDestCat) {
   activeDestCat = filter;
   const list = filter === "all" ? STATE.destinations : STATE.destinations.filter(d => d.cat === filter);
   $("#destGrid").innerHTML = list.map(d => `
-    <article class="card-3d dest rv" data-tilt style="${bg(d)}">
-      <span class="cat-pill bn">${CAT_LABELS[d.cat] || "ভ্রমণ"}</span>
-      <span class="em" aria-hidden="true">${d.e || "📍"}</span>
+    <article class="card-3d dest rv" data-tilt>
+      <div class="dest-media" style="${bg(d)}" role="img" aria-label="${d.n}"></div>
       <div class="tx">
+        <div class="dest-meta-row">
+          <span class="cat-pill bn">${d.e || "📍"} ${CAT_LABELS[d.cat] || "ভ্রমণ"}</span>
+        </div>
         <h3>${d.n}${d.bn ? ` <small class="bn">· ${d.bn}</small>` : ""}</h3>
         <p class="bn">${(d.d || "").replace(" | ", "<br>")}</p>
         <button type="button" class="btn gold" onclick="pick('${d.n.replace(/'/g, "\\'")}')">Explore &amp; Book</button>
@@ -144,19 +146,20 @@ function renderPackages(type = activePkgType) {
     const imgUrl = p.img || findDestImg(p.dest);
     return `
       <article class="card-3d pk rv" data-tilt>
-        <div class="top" style="background-image:url('${imgUrl}')">
-          <span class="badge">${p.days}</span>
-          <h3>${p.dest}</h3>
-        </div>
+        <div class="top" style="background-image:url('${imgUrl}')" role="img" aria-label="${p.dest}"></div>
         <div class="bd">
+          <div class="pk-head-row">
+            <span class="badge bn">${p.days}</span>
+            <span class="seat-pill">${p.type === "day" ? "🔥 ডে ট্যুর" : "✨ গ্রুপ ট্যুর"}</span>
+          </div>
+          <h3 class="bn pk-title">${p.dest}</h3>
           <div class="meta">
             <span class="bn">📅 ${p.dates}</span>
-            <span class="seat">${p.type === "day" ? "🔥 Day Tour" : "✨ Group Tour"}</span>
           </div>
-          <ul>${(p.hl || []).map(h => `<li>${h}</li>`).join("")}</ul>
+          <ul>${(p.hl || []).map(h => `<li class="bn">${h}</li>`).join("")}</ul>
           <div class="row">
-            <div class="price">${fmt(p.price)}<small>per person</small></div>
-            <button type="button" class="btn" onclick="book('${p.id}')">Book Now</button>
+            <div class="price">${fmt(p.price)}<small>প্রতি জন</small></div>
+            <button type="button" class="btn bn" onclick="book('${p.id}')">Book Now</button>
           </div>
         </div>
       </article>

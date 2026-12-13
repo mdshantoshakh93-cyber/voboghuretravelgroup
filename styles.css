@@ -527,7 +527,8 @@ nav.sc {
 .hero-deck {
   position: relative;
   width: min(100%, 430px);
-  aspect-ratio: 4 / 4.4;
+  display: flex;
+  flex-direction: column;
   border-radius: 28px;
   overflow: hidden;
   border: 1px solid rgba(245, 196, 81, 0.35);
@@ -536,30 +537,19 @@ nav.sc {
 }
 
 .hero-deck-img {
-  position: absolute;
-  inset: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   background-size: cover;
   background-position: center;
   transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-deck::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(to top, rgba(4, 10, 18, 0.94) 0%, rgba(4, 10, 18, 0.22) 55%, rgba(4, 10, 18, 0.14) 100%);
-}
-
 .hero-deck-content {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: 22px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transform: translateZ(36px);
+  gap: 10px;
+  background: linear-gradient(180deg, #0b1b30, #071222);
 }
 
 .deck-top {
@@ -833,106 +823,117 @@ input:focus, select:focus, textarea:focus {
 
 .card-3d.tilting::after { opacity: 1; }
 
-/* Destination Cards */
+/* Destination Cards (Pure image on top, text cleanly below — zero text over image!) */
 .dest {
-  height: 335px;
   color: #ffffff;
   display: flex;
-  align-items: flex-end;
-  background-size: cover;
-  background-position: center;
+  flex-direction: column;
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.dest::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to top,
-    rgba(4, 10, 18, 0.95) 0%,
-    rgba(4, 10, 18, 0.42) 50%,
-    rgba(4, 10, 18, 0.08) 100%
-  );
+.dest-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dest .em {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 3;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: rgba(5, 12, 23, 0.62);
-  border: 1px solid rgba(245, 196, 81, 0.32);
-  backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  font-size: 1.35rem;
-  transform: translateZ(30px);
+.dest:hover .dest-media {
+  transform: scale(1.04);
+}
+
+.dest-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
 }
 
 .dest .cat-pill {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 3;
-  background: rgba(5, 12, 23, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
-  color: #f8fafc;
-  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(245, 196, 81, 0.14);
+  border: 1px solid rgba(245, 196, 81, 0.32);
+  color: var(--gold);
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 4px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
-  transform: translateZ(26px);
 }
 
-.dest .tx { position: relative; z-index: 3; padding: 22px; width: 100%; transform: translateZ(28px); }
-.dest h3 { font-size: 1.24rem; margin-bottom: 6px; }
-.dest h3 small { font-weight: 500; color: var(--gold); font-size: 0.88rem; }
-.dest p { font-size: 0.84rem; color: rgba(226, 240, 255, 0.86); margin-bottom: 14px; }
-.dest .btn { padding: 8px 18px; font-size: 0.82rem; }
-
-/* Package Cards */
-.pk .top {
-  height: 180px;
-  display: flex;
-  align-items: flex-end;
+.dest .tx {
   padding: 18px;
-  color: #ffffff;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.dest h3 { font-size: 1.16rem; margin-bottom: 6px; }
+.dest h3 small { font-weight: 500; color: var(--gold); font-size: 0.86rem; }
+.dest p { font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 14px; flex: 1; }
+.dest .btn { padding: 9px 18px; font-size: 0.84rem; width: 100%; }
+
+/* Package Cards (Pure image on top, badge + title + details below!) */
+.pk {
+  display: flex;
+  flex-direction: column;
+}
+
+.pk .top {
+  width: 100%;
+  aspect-ratio: 16 / 10;
   background-size: cover;
   background-position: center;
-  position: relative;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.pk .top::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(6, 14, 26, 0.94), rgba(6, 14, 26, 0.12));
+.pk:hover .top {
+  transform: scale(1.04);
 }
 
-.pk .top h3 { position: relative; z-index: 2; font-size: 1.22rem; transform: translateZ(24px); }
+.pk .bd {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pk-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
 
 .badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
+  display: inline-block;
   background: linear-gradient(135deg, #fde08d, var(--gold));
   color: #081220;
   font-size: 0.72rem;
   font-weight: 800;
-  padding: 4px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-  transform: translateZ(28px);
 }
 
-.pk .bd { padding: 20px; }
+.seat-pill {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  color: #6ee7b7;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.pk-title {
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
 
 .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.77rem; margin-bottom: 14px; }
 .meta span {
@@ -976,21 +977,19 @@ input:focus, select:focus, textarea:focus {
 .price { font-size: 1.55rem; font-weight: 800; color: var(--gold); line-height: 1.1; }
 .price small { display: block; font-size: 0.74rem; color: var(--ink-muted); font-weight: 500; }
 
-/* Poster Cards */
-.poster-card { cursor: pointer; }
-.poster-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-.poster-card:hover img { transform: scale(1.04); }
+/* Poster Cards (Clean bar below poster — zero overlap!) */
+.poster-card { cursor: pointer; display: flex; flex-direction: column; }
+.poster-card img { width: 100%; height: auto; display: block; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.poster-card:hover img { transform: scale(1.03); }
 .poster-overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 16px 18px;
-  z-index: 3;
-  background: linear-gradient(to top, rgba(4, 10, 18, 0.94), transparent);
+  padding: 12px 14px;
+  background: rgba(7, 16, 30, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   justify-content: space-between;
   align-items: center;
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
@@ -1283,45 +1282,38 @@ dialog::backdrop {
     border-radius: 16px;
   }
 
-  /* Compact Destination Cards on Mobile */
-  .dest {
-    height: 215px;
+  /* Compact Destination Cards on Mobile (Pure image on top, text below!) */
+  .dest-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .dest-meta-row {
+    margin-bottom: 5px;
   }
 
   .dest .cat-pill {
-    top: 9px;
-    left: 9px;
     font-size: 0.62rem;
     padding: 3px 8px;
   }
 
-  .dest .em {
-    top: 9px;
-    right: 9px;
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    font-size: 1rem;
-  }
-
   .dest .tx {
-    padding: 12px;
+    padding: 10px;
   }
 
   .dest h3 {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     margin-bottom: 4px;
     line-height: 1.25;
   }
 
   .dest h3 small {
     display: block;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     margin-top: 1px;
   }
 
   .dest p {
-    font-size: 0.71rem;
+    font-size: 0.7rem;
     line-height: 1.35;
     margin-bottom: 8px;
     display: -webkit-box;
@@ -1331,30 +1323,34 @@ dialog::backdrop {
   }
 
   .dest .btn {
-    padding: 6px 11px;
+    padding: 6px 10px;
     font-size: 0.72rem;
     width: 100%;
   }
 
-  /* Compact Package Cards on Mobile */
+  /* Compact Package Cards on Mobile (Pure image on top, text below!) */
   .pk .top {
-    height: 112px;
-    padding: 10px;
-  }
-
-  .pk .top h3 {
-    font-size: 0.92rem;
-  }
-
-  .badge {
-    top: 8px;
-    left: 8px;
-    font-size: 0.62rem;
-    padding: 3px 8px;
+    aspect-ratio: 4 / 3;
   }
 
   .pk .bd {
-    padding: 11px;
+    padding: 10px;
+  }
+
+  .pk-head-row {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .badge,
+  .seat-pill {
+    font-size: 0.6rem;
+    padding: 2px 7px;
+  }
+
+  .pk-title {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
   }
 
   .meta {
