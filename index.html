@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ভবঘুরে ট্রাভেল গ্রুপ | বাংলাদেশ ভ্রমণ ও ট্যুর</title>
+  <meta name="description" content="Bangladesh domestic tour packages – Cox's Bazar, Sajek, Sylhet, Bandarban, Saint Martin &amp; more. চলুন, ঘুরে আসি বাংলার সৌন্দর্যে!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#hero" class="logo" id="brandLogo"></a>
+    <button type="button" id="burger" aria-label="Toggle Menu">☰</button>
+    <div class="links" id="links">
+      <a href="#destinations" class="bn">গন্তব্য</a>
+      <a href="#packages" class="bn">প্যাকেজ</a>
+      <a href="#weekend">Posters</a>
+      <a href="#services" class="bn">সেবা</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn gold bn" href="#contact" data-open-booking>বুকিং করুন</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-in">
+        <div>
+          <span class="pill" id="heroBadge"><span class="dot" aria-hidden="true"></span>🇧🇩 Domestic Tours in Bangladesh</span>
+          <h1 class="bn" id="heroHeadline">চলুন, ঘুরে আসি <span>বাংলার সৌন্দর্যে!</span></h1>
+          <p class="hero-sub-en" id="heroSubEn">Discover the Beauty of Bangladesh — Explore · Experience · Enjoy</p>
+          <p class="hero-desc bn" id="heroDesc">আপনার পরবর্তী ভ্রমণ হোক আরও সুন্দর, নিরাপদ ও স্মরণীয়। পাহাড়, সমুদ্র, চা-বাগান ও বনের পথে আমাদের সাথে আরামদায়ক গ্রুপ ও ফ্যামিলি ট্যুর।</p>
+          <div class="hero-cta">
+            <button type="button" class="btn bn" data-open-booking>এখনই বুকিং করুন →</button>
+            <a href="#packages" class="btn ghost bn">প্যাকেজ দেখুন</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>14+</strong>
+              <span class="bn">জনপ্রিয় গন্তব্য</span>
+            </div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span class="bn">নিরাপদ ভ্রমণ</span>
+            </div>
+            <div class="stat-item">
+              <strong>24/7</strong>
+              <span class="bn">সরাসরি সাপোর্ট</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="float-card fc-top" aria-hidden="true">
+            <img id="heroTeamImg" alt="">
+            <div>
+              <strong>Happy Travelers</strong>
+              <span class="bn">গ্রুপ ও ফ্যামিলি ট্যুর</span>
+            </div>
+          </div>
+
+          <div class="card-3d hero-deck" data-tilt>
+            <div class="hero-deck-img" id="heroDeckImg"></div>
+            <div class="hero-deck-content">
+              <div class="deck-top">
+                <span class="deck-badge" id="heroDeckBadge">৳1,600 · Day Tour</span>
+                <button type="button" class="deck-pause" id="deckPauseBtn">⏸ Pause</button>
+              </div>
+              <div class="deck-bottom">
+                <h3 class="bn" id="heroDeckTitle">Jaflong · জাফলং</h3>
+                <p class="bn" id="heroDeckSub">খাসিয়া পাহাড়ের কোলে স্বচ্ছ পিয়াইন নদী</p>
+                <div class="deck-dots" id="heroDeckDots"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card fc-bot" aria-hidden="true">
+            <span style="font-size:1.5rem">✨</span>
+            <div>
+              <strong>Trusted Group</strong>
+              <span class="bn">সাশ্রয়ী ও পরিকল্পিত ট্যুর</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="destinations">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="tag">Popular Destinations</span>
+            <h2 class="title bn">জনপ্রিয় গন্তব্যসমূহ</h2>
+            <p class="sub bn">বাংলাদেশের সেরা ভ্রমণস্থান – প্রকৃতি, সংস্কৃতি ও অ্যাডভেঞ্চারের অপূর্ব মেলবন্ধন।</p>
+          </div>
+          <div class="filters" id="destFilters" role="group" aria-label="Filter destinations">
+            <button type="button" class="chip active" data-cat="all">সব গন্তব্য</button>
+            <button type="button" class="chip" data-cat="hill">পাহাড় ও ঝর্ণা</button>
+            <button type="button" class="chip" data-cat="sea">সমুদ্র ও জল</button>
+            <button type="button" class="chip" data-cat="nature">বন ও চা-বাগান</button>
+          </div>
+        </div>
+        <div class="grid" id="destGrid"></div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="tag">Tour Packages</span>
+            <h2 class="title bn">জনপ্রিয় ও আসন্ন ট্যুর প্যাকেজ</h2>
+            <p class="sub bn">ডে ট্যুর থেকে শুরু করে ৩ দিনের প্রিমিয়াম প্যাকেজ – প্রতিটি গন্তব্যে সাশ্রয়ী ও নিরাপদ আয়োজন।</p>
+          </div>
+          <div class="filters" id="pkgFilters" role="group" aria-label="Filter tour packages">
+            <button type="button" class="chip active" data-type="all">সব প্যাকেজ</button>
+            <button type="button" class="chip" data-type="day">ডে ট্যুর</button>
+            <button type="button" class="chip" data-type="multi">মাল্টি-ডে প্যাকেজ</button>
+          </div>
+        </div>
+        <div class="grid grid-4" id="pkGrid"></div>
+      </div>
+    </section>
+
+    <section id="weekend">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="tag">Latest Tour Posters</span>
+            <h2 class="title bn">সর্বশেষ ট্যুর পোস্টার</h2>
+            <p class="sub bn">পোস্টারে ক্লিক করে বড় করে দেখুন এবং সরাসরি বুকিং করুন – ১৫ ও ১৭ ডিসেম্বরের ডে ট্যুর।</p>
+          </div>
+        </div>
+        <div class="grid grid-4" id="wkGrid"></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="tag">Our Travel Services</span>
+            <h2 class="title bn">আমাদের সেবাসমূহ</h2>
+          </div>
+        </div>
+        <div class="grid" id="svGrid"></div>
+      </div>
+    </section>
+
+    <section id="why" class="dark-sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="tag">Why Travel With Us?</span>
+            <h2 class="title bn">কেন আমাদের সাথে ভ্রমণ করবেন?</h2>
+            <p class="sub bn">প্রতিটি ট্যুরে নিরাপত্তা, স্বচ্ছতা এবং স্মরণীয় অভিজ্ঞতার নিশ্চয়তা।</p>
+          </div>
+        </div>
+        <div class="grid grid-4" id="whyGrid"></div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="tag">Photo Gallery</span>
+            <h2 class="title bn">ছবির গ্যালারি</h2>
+            <p class="sub bn">আমাদের ভ্রমণকারী ও গন্তব্যের কিছু রঙিন মুহূর্ত।</p>
+          </div>
+        </div>
+        <div class="gal" id="galGrid"></div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="tag">Customer Reviews</span>
+            <h2 class="title bn">ভ্রমণকারীদের মতামত</h2>
+            <p class="sub bn">আমাদের সাথে ভ্রমণ করা অতিথিদের বাস্তব অভিজ্ঞতা ও ভালোবাসা।</p>
+          </div>
+        </div>
+        <div class="grid" id="rvGrid"></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap" style="max-width:860px">
+        <div class="sec-head">
+          <div>
+            <span class="tag">FAQ</span>
+            <h2 class="title bn">সাধারণ জিজ্ঞাসা</h2>
+          </div>
+        </div>
+        <div id="faqBox"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="dark-sec">
+      <div class="cg">
+        <div>
+          <span class="tag">Contact &amp; WhatsApp Booking</span>
+          <h2 class="title bn">বুকিং ও যোগাযোগ</h2>
+          <p class="sub bn">ফর্ম পূরণ করুন – আপনার অনুরোধ সরাসরি WhatsApp-এ আমাদের কাছে পৌঁছে যাবে।</p>
+          <div class="ci" id="ciBox"></div>
+          <a class="btn gold" id="fbBtn" target="_blank" rel="noopener">Facebook Group →</a>
+        </div>
+        <form class="form" id="bk" novalidate>
+          <div id="ok" role="status"></div>
+          <div>
+            <label for="fName" class="bn">আপনার পূর্ণ নাম *</label>
+            <input id="fName" autocomplete="name" placeholder="আপনার পূর্ণ নাম লিখুন">
+            <span class="err"></span>
+          </div>
+          <div>
+            <label for="fMob" class="bn">মোবাইল নম্বর *</label>
+            <input id="fMob" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+            <span class="err"></span>
+          </div>
+          <div>
+            <label for="fFrom" class="bn">কোন জায়গা থেকে যাত্রা করবেন? *</label>
+            <input id="fFrom" placeholder="যেমন: ঢাকা (মিরপুর-১৪), চট্টগ্রাম, সিলেট, কুমিল্লা">
+            <span class="err"></span>
+          </div>
+          <div>
+            <label for="fPk" class="bn">ট্যুর প্যাকেজ নির্বাচন করুন *</label>
+            <select id="fPk" class="bn"></select>
+            <span class="err"></span>
+          </div>
+          <div class="f2">
+            <div>
+              <label for="fTr" class="bn">ভ্রমণকারীর সংখ্যা *</label>
+              <input type="number" id="fTr" min="1" max="50" value="2">
+              <span class="err"></span>
+            </div>
+            <div>
+              <label for="fDt" class="bn">ভ্রমণের তারিখ *</label>
+              <input type="date" id="fDt">
+              <span class="err"></span>
+            </div>
+          </div>
+          <div>
+            <label for="fSp" class="bn">বিশেষ চাহিদা (ঐচ্ছিক)</label>
+            <textarea id="fSp" rows="3" placeholder="যেকোনো প্রশ্ন বা বিশেষ অনুরোধ লিখুন..."></textarea>
+          </div>
+          <button class="btn bn" type="submit">বুকিং অনুরোধ পাঠান →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="logo" id="ftBrand" style="justify-content:center;margin-bottom:10px"></p>
+    <p class="bn">Explore | Experience | Enjoy — বাংলাদেশের ভেতরে নিরাপদ ও স্মরণীয় ভ্রমণ।</p>
+    <p id="ftAd" style="margin-top:8px"></p>
+    <p style="margin-top:12px">© <span id="yr"></span> · <a id="ftFb" target="_blank" rel="noopener">Facebook</a></p>
+  </footer>
+
+  <a id="wa" href="#contact" aria-label="WhatsApp">💬 <span class="bn">WhatsApp</span></a>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lbTitle">
+    <div class="lb-head">
+      <h1 id="lbTitle" class="bn">Preview</h1>
+      <form method="dialog">
+        <button class="lb-close" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <div class="lb-body">
+      <img id="lbImg" alt="">
+    </div>
+    <div class="lb-foot">
+      <form method="dialog">
+        <button class="btn ghost" value="close">Close</button>
+      </form>
+      <button type="button" class="btn gold" id="lbBookBtn">এই ট্যুরটি বুক করুন</button>
+    </div>
+  </dialog>
+
+  <dialog id="bookingModal" class="lightbox booking-modal" closedby="any" aria-labelledby="bmTitle">
+    <div class="lb-head">
+      <h1 id="bmTitle" class="bn">✈️ দ্রুত ট্যুর বুকিং ফর্ম</h1>
+      <form method="dialog">
+        <button class="lb-close" aria-label="Close">✕</button>
+      </form>
+    </div>
+    <form class="bm-form" id="modalBk" novalidate>
+      <div id="mOk" class="bk-ok" role="status"></div>
+      <div class="f2">
+        <div>
+          <label for="mName" class="bn">আপনার পূর্ণ নাম *</label>
+          <input id="mName" autocomplete="name" placeholder="পূর্ণ নাম লিখুন" autofocus>
+          <span class="err"></span>
+        </div>
+        <div>
+          <label for="mMob" class="bn">মোবাইল নম্বর *</label>
+          <input id="mMob" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+          <span class="err"></span>
+        </div>
+      </div>
+      <div>
+        <label for="mFrom" class="bn">কোন জায়গা থেকে যাত্রা করবেন? (জেলা / এলাকা) *</label>
+        <input id="mFrom" placeholder="যেমন: ঢাকা (মিরপুর), চট্টগ্রাম, সিলেট, খুলনা">
+        <span class="err"></span>
+      </div>
+      <div>
+        <label for="mPk" class="bn">ট্যুর প্যাকেজ নির্বাচন করুন *</label>
+        <select id="mPk" class="bn"></select>
+        <span class="err"></span>
+      </div>
+      <div class="f2">
+        <div>
+          <label for="mTr" class="bn">ভ্রমণকারীর সংখ্যা *</label>
+          <input type="number" id="mTr" min="1" max="50" value="2">
+          <span class="err"></span>
+        </div>
+        <div>
+          <label for="mDt" class="bn">ভ্রমণের তারিখ *</label>
+          <input type="date" id="mDt">
+          <span class="err"></span>
+        </div>
+      </div>
+      <div>
+        <label for="mSp" class="bn">বিশেষ চাহিদা (ঐচ্ছিক)</label>
+        <textarea id="mSp" rows="2" placeholder="যেকোনো প্রশ্ন বা বিশেষ অনুরোধ লিখুন..."></textarea>
+      </div>
+      <button class="btn gold bn" type="submit" style="width:100%">WhatsApp-এ বুকিং কনফার্ম করুন →</button>
+    </form>
+  </dialog>
+
+  <script src="assets-data.js"></script>
+  <script src="cms-store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

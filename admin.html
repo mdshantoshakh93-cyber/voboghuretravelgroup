@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel | ভবঘুরে ট্রাভেল গ্রুপ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050b14;
+      --panel: rgba(13, 27, 46, 0.85);
+      --panel-2: rgba(8, 18, 34, 0.94);
+      --ink: #f4f7fb;
+      --muted: #9eb3cc;
+      --gold: #f5c451;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --danger: #fb7185;
+      --border: rgba(255, 255, 255, 0.12);
+      --font: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      min-height: 100svh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(245, 196, 81, 0.14), transparent 44%),
+        linear-gradient(160deg, #040912, #091628 55%, #050d1a);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; cursor: pointer; font: 700 0.86rem var(--font);
+      padding: 10px 18px; border-radius: 999px; text-decoration: none;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan)); color: #04121a;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn.gold { background: linear-gradient(135deg, #fde08d, var(--gold)); color: #081220; }
+    .btn.ghost { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border); }
+    .btn.danger { background: rgba(251,113,133,0.16); color: #fda4af; border: 1px solid rgba(251,113,133,0.35); }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(4,10,18,0.75);
+      color: #fff; font: 500 0.9rem var(--font);
+    }
+    input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--gold); }
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+
+    /* Lock screen */
+    #lockScreen {
+      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
+      background: radial-gradient(circle at 50% 35%, rgba(16,185,129,0.2), #040a12 70%);
+    }
+    .lock-box {
+      width: min(100%, 400px); background: var(--panel); border: 1px solid rgba(245,196,81,0.34);
+      border-radius: 24px; padding: 30px; text-align: center; backdrop-filter: blur(18px);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.65);
+    }
+    .lock-box h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    .lock-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+    .lock-box input { text-align: center; font-size: 1.2rem; letter-spacing: 6px; margin-bottom: 12px; }
+    .lock-err { color: var(--danger); font-size: 0.82rem; min-height: 1.2em; margin-bottom: 10px; }
+
+    /* Layout */
+    #app { display: none; min-height: 100svh; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 14px 4%; background: rgba(5,11,20,0.9); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .topbar h1 { font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+    .topbar h1 span { color: var(--gold); }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .shell { max-width: 1280px; margin: 0 auto; padding: 24px 4% 60px; }
+    .stats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 22px; }
+    .stat {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px;
+    }
+    .stat strong { font-size: 1.7rem; color: var(--gold); display: block; line-height: 1.1; }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .tab {
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 18px; border-radius: 999px; font: 600 0.88rem var(--font); cursor: pointer;
+    }
+    .tab.active { background: linear-gradient(135deg, #fde08d, var(--gold)); color: #081220; border-color: transparent; }
+
+    .sec { display: none; }
+    .sec.active { display: block; }
+
+    .add-box {
+      background: var(--panel-2); border: 1px solid rgba(16,185,129,0.34);
+      border-radius: 20px; padding: 20px; margin-bottom: 22px;
+    }
+    .add-box h2 { font-size: 1.05rem; color: #6ee7b7; margin-bottom: 14px; }
+    .form-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+    .item-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-thumb {
+      height: 165px; background-size: cover; background-position: center; position: relative;
+      background-color: #091628;
+    }
+    .card-thumb label.ch-img {
+      position: absolute; right: 10px; bottom: 10px; margin: 0;
+      background: rgba(5,11,20,0.82); color: var(--gold); border: 1px solid rgba(245,196,81,0.45);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; cursor: pointer;
+    }
+    .card-thumb input[type=file] { display: none; }
+    .card-body { padding: 16px; display: grid; gap: 10px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90;
+      background: #064e3b; border: 1px solid var(--emerald); color: #d1fae5;
+      padding: 12px 18px; border-radius: 14px; font-size: 0.88rem; font-weight: 600;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55); opacity: 0; transform: translateY(12px);
+      pointer-events: none; transition: 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <div id="lockScreen">
+    <form class="lock-box" id="lockForm">
+      <h1>⚙️ Admin Control Panel</h1>
+      <p>প্যাকেজ, প্রাইস, ছবি ও ওয়েবসাইটের সবকিছু কন্ট্রোল করুন।<br><small style="color:var(--gold)">Default PIN: <b>1234</b></small></p>
+      <input type="password" id="pinInput" placeholder="••••" value="1234" autocomplete="off">
+      <div class="lock-err" id="lockErr"></div>
+      <button type="submit" class="btn gold" style="width:100%">Unlock Admin Panel →</button>
+      <div style="margin-top:14px"><a href="index.html" style="color:var(--muted);font-size:0.84rem;text-decoration:none">← ওয়েবসাইটে ফিরে যান</a></div>
+    </form>
+  </div>
+
+  <div id="app">
+    <header class="topbar">
+      <h1>⚙️ <span>ভবঘুরে</span> Admin Panel</h1>
+      <div class="top-actions">
+        <a class="btn gold" href="index.html" target="_blank">🌐 লাইভ ওয়েবসাইট দেখুন</a>
+        <button type="button" class="btn ghost" id="resetBtn">↺ রিসেট ডিফল্ট</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="stats" id="statsBar"></div>
+
+      <div class="tabs" id="tabs">
+        <button type="button" class="tab active" data-tab="pkg">📦 প্যাকেজ ও প্রাইস</button>
+        <button type="button" class="tab" data-tab="dest">🗺️ গন্তব্য ও ছবি</button>
+        <button type="button" class="tab" data-tab="media">🖼️ পোস্টার ও গ্যালারি</button>
+        <button type="button" class="tab" data-tab="rev">⭐ রিভিউ ও FAQ</button>
+        <button type="button" class="tab" data-tab="cfg">🛠️ সাইট সেটিংস</button>
+      </div>
+
+      <!-- 1. PACKAGES -->
+      <section class="sec active" id="tab-pkg">
+        <form class="add-box" id="addPkgForm">
+          <h2>➕ নতুন ট্যুর প্যাকেজ যোগ করুন</h2>
+          <div class="form-grid">
+            <div><label>গন্তব্য / শিরোনাম *</label><input id="npDest" required placeholder="যেমন: Sajek Valley"></div>
+            <div><label>প্রাইস (টাকা) *</label><input id="npPrice" type="number" required value="3500"></div>
+            <div><label>সময়কাল</label><input id="npDays" value="2 Days / 1 Night"></div>
+            <div><label>যাত্রার তারিখ</label><input id="npDates" value="প্রতি শুক্রবার"></div>
+            <div><label>টাইপ</label><select id="npType"><option value="multi">মাল্টি-ডে</option><option value="day">ডে ট্যুর</option></select></div>
+            <div><label>কভার ছবি আপলোড *</label><input id="npFile" type="file" accept="image/*" required></div>
+          </div>
+          <div style="margin-top:12px"><label>হাইলাইটস (কমা দিয়ে আলাদা করুন)</label><input id="npHl" placeholder="AC বাস, রিসোর্ট, ৩ বেলা খাবার"></div>
+          <div style="margin-top:14px"><button type="submit" class="btn gold">প্যাকেজ যোগ করুন ✓</button></div>
+        </form>
+        <div class="item-grid" id="pkgList"></div>
+      </section>
+
+      <!-- 2. DESTINATIONS -->
+      <section class="sec" id="tab-dest">
+        <form class="add-box" id="addDestForm">
+          <h2>➕ নতুন গন্তব্য কার্ড যোগ করুন</h2>
+          <div class="form-grid">
+            <div><label>ইংরেজি নাম *</label><input id="ndName" required placeholder="যেমন: Bandarban"></div>
+            <div><label>বাংলা নাম</label><input id="ndBn" placeholder="যেমন: বান্দরবান"></div>
+            <div><label>ক্যাটাগরি</label><select id="ndCat"><option value="hill">পাহাড় ও ঝর্ণা</option><option value="sea">সমুদ্র ও জল</option><option value="nature">বন ও চা-বাগান</option></select></div>
+            <div><label>ছবি আপলোড *</label><input id="ndFile" type="file" accept="image/*" required></div>
+          </div>
+          <div style="margin-top:12px"><label>সংক্ষিপ্ত বিবরণ</label><input id="ndDesc" placeholder="পাহাড়, ঝর্ণা ও প্রকৃতির অপূর্ব সৌন্দর্য।"></div>
+          <div style="margin-top:14px"><button type="submit" class="btn gold">গন্তব্য যোগ করুন ✓</button></div>
+        </form>
+        <div class="item-grid" id="destList"></div>
+      </section>
+
+      <!-- 3. POSTERS & GALLERY -->
+      <section class="sec" id="tab-media">
+        <div class="form-grid" style="margin-bottom:22px">
+          <form class="add-box" id="addPosterForm" style="margin:0">
+            <h2>➕ নতুন ট্যুর পোস্টার আপলোড</h2>
+            <div style="display:grid;gap:10px">
+              <div><label>পোস্টারের নাম *</label><input id="npsTitle" required placeholder="যেমন: শীতকালীন সাজেক ট্যুর"></div>
+              <div><label>পোস্টার ছবি *</label><input id="npsFile" type="file" accept="image/*" required></div>
+              <button type="submit" class="btn gold">পোস্টার আপলোড ✓</button>
+            </div>
+          </form>
+          <form class="add-box" id="addGalForm" style="margin:0">
+            <h2>➕ গ্যালারিতে নতুন ছবি আপলোড</h2>
+            <div style="display:grid;gap:10px">
+              <div><label>ক্যাপশন *</label><input id="ngLabel" required placeholder="যেমন: আমাদের সাজেক গ্রুপ"></div>
+              <div><label>ছবি সিলেক্ট করুন *</label><input id="ngFile" type="file" accept="image/*" required></div>
+              <button type="submit" class="btn gold">গ্যালারিতে যোগ করুন ✓</button>
+            </div>
+          </form>
+        </div>
+        <h3 style="margin:0 0 12px;color:var(--gold)">ট্যুর পোস্টারসমূহ</h3>
+        <div class="item-grid" id="posterList" style="margin-bottom:26px"></div>
+        <h3 style="margin:0 0 12px;color:var(--gold)">গ্যালারির কাস্টম ছবিসমূহ</h3>
+        <div class="item-grid" id="galList"></div>
+      </section>
+
+      <!-- 4. REVIEWS & FAQS -->
+      <section class="sec" id="tab-rev">
+        <div class="form-grid" style="margin-bottom:22px">
+          <form class="add-box" id="addRevForm" style="margin:0">
+            <h2>➕ নতুন ক্লায়েন্ট রিভিউ</h2>
+            <div style="display:grid;gap:10px">
+              <div><label>নাম ও ট্যুর *</label><input id="nrAuthor" required placeholder="যেমন: আরিফ হোসেন · সাজেক"></div>
+              <div><label>মতামত *</label><textarea id="nrText" rows="2" required placeholder="দারুণ অভিজ্ঞতা ছিল!"></textarea></div>
+              <button type="submit" class="btn gold">রিভিউ যোগ করুন ✓</button>
+            </div>
+          </form>
+          <form class="add-box" id="addFaqForm" style="margin:0">
+            <h2>➕ নতুন প্রশ্ন ও উত্তর (FAQ)</h2>
+            <div style="display:grid;gap:10px">
+              <div><label>প্রশ্ন *</label><input id="nfQ" required placeholder="যেমন: বুকিং মানি কত?"></div>
+              <div><label>উত্তর *</label><textarea id="nfA" rows="2" required placeholder="বুকিংয়ের জন্য ১,০০০ টাকা অগ্রিম দিতে হবে।"></textarea></div>
+              <button type="submit" class="btn gold">FAQ যোগ করুন ✓</button>
+            </div>
+          </form>
+        </div>
+        <h3 style="margin:0 0 12px;color:var(--gold)">সকল রিভিউ</h3>
+        <div class="item-grid" id="revList" style="margin-bottom:26px"></div>
+        <h3 style="margin:0 0 12px;color:var(--gold)">সকল FAQ</h3>
+        <div class="item-grid" id="faqList"></div>
+      </section>
+
+      <!-- 5. SETTINGS -->
+      <section class="sec" id="tab-cfg">
+        <form class="add-box" id="cfgForm">
+          <h2>🛠️ ওয়েবসাইট ও যোগাযোগ সেটিংস</h2>
+          <div class="form-grid">
+            <div><label>ব্র্যান্ডের নাম</label><input id="cBrand"></div>
+            <div><label>WhatsApp নম্বর (880 সহ)</label><input id="cWa"></div>
+            <div><label>ফোন নম্বরসমূহ (কমা দিয়ে)</label><input id="cPhones"></div>
+            <div><label>ইমেইল</label><input id="cEmail"></div>
+            <div><label>Facebook লিংক</label><input id="cFb"></div>
+            <div><label>Admin PIN পরিবর্তন</label><input id="cPin"></div>
+            <div><label>হিরো টাইটেল (প্রথম অংশ)</label><input id="cHTitle"></div>
+            <div><label>হিরো হাইলাইট (সোনালী অংশ)</label><input id="cHHigh"></div>
+          </div>
+          <div style="margin-top:12px"><label>অফিসের ঠিকানা</label><input id="cAddr"></div>
+          <div style="margin-top:12px"><label>হিরো বিবরণ</label><textarea id="cHDesc" rows="2"></textarea></div>
+          <div style="margin-top:16px"><button type="submit" class="btn gold">সেটিংস সেভ করুন ✓</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets-data.js"></script>
+  <script src="cms-store.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    let STATE = CMS.load();
+
+    function toast(msg) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function persist(msg = "✅ সেভ হয়েছে! লাইভ ওয়েবসাইটে আপডেট হয়ে গেছে।") {
+      const res = CMS.save(STATE);
+      if (!res.ok) { toast("⚠️ " + res.error); return; }
+      renderDashboard();
+      toast(msg);
+    }
+
+    /* Lock screen */
+    $("#lockForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if ($("#pinInput").value.trim() === STATE.pin) {
+        $("#lockScreen").style.display = "none";
+        $("#app").style.display = "block";
+        renderDashboard();
+      } else {
+        $("#lockErr").textContent = "ভুল PIN! ডিফল্ট PIN হলো 1234";
+      }
+    });
+
+    /* Tabs */
+    $("#tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      $("#tab-" + btn.dataset.tab).classList.add("active");
+    });
+
+    $("#resetBtn").addEventListener("click", () => {
+      if (!confirm("সব পরিবর্তন মুছে ডিফল্ট ডাটায় ফিরে যাবেন?")) return;
+      STATE = CMS.reset();
+      renderDashboard();
+      toast("↺ ডিফল্ট ডাটা রিস্টোর হয়েছে");
+    });
+
+    function renderDashboard() {
+      $("#statsBar").innerHTML = `
+        <div class="stat"><strong>${STATE.packages.length}</strong><span>ট্যুর প্যাকেজ</span></div>
+        <div class="stat"><strong>${STATE.destinations.length}</strong><span>গন্তব্য কার্ড</span></div>
+        <div class="stat"><strong>${STATE.posters.length}</strong><span>ট্যুর পোস্টার</span></div>
+        <div class="stat"><strong>${STATE.gallery.length + STATE.destinations.length}</strong><span>মোট গ্যালারি ছবি</span></div>
+        <div class="stat"><strong>${STATE.reviews.length}</strong><span>রিভিউ</span></div>
+      `;
+
+      /* Packages */
+      $("#pkgList").innerHTML = STATE.packages.map((p, i) => `
+        <div class="card" data-pkg-i="${i}">
+          <div class="card-thumb" style="background-image:url('${p.img || ""}')">
+            <label class="ch-img">📷 ছবি বদলান<input type="file" accept="image/*" data-pkg-img="${i}"></label>
+          </div>
+          <div class="card-body">
+            <div><label>গন্তব্য / নাম</label><input value="${p.dest}" data-pf="dest"></div>
+            <div class="row2">
+              <div><label>প্রাইস (৳)</label><input type="number" value="${p.price}" data-pf="price"></div>
+              <div><label>সময়কাল</label><input value="${p.days}" data-pf="days"></div>
+            </div>
+            <div><label>তারিখ</label><input value="${p.dates}" data-pf="dates"></div>
+            <div><label>হাইলাইটস (কমা দিয়ে)</label><input value="${(p.hl || []).join(", ")}" data-pf="hl"></div>
+            <div class="card-foot">
+              <button type="button" class="btn gold" data-save-pkg="${i}">সেভ</button>
+              <button type="button" class="btn danger" data-del-pkg="${i}">মুছুন</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      /* Destinations */
+      $("#destList").innerHTML = STATE.destinations.map((d, i) => `
+        <div class="card" data-dest-i="${i}">
+          <div class="card-thumb" style="background-image:url('${d.img || ""}')">
+            <label class="ch-img">📷 ছবি বদলান<input type="file" accept="image/*" data-dest-img="${i}"></label>
+          </div>
+          <div class="card-body">
+            <div class="row2">
+              <div><label>ইংরেজি নাম</label><input value="${d.n}" data-df="n"></div>
+              <div><label>বাংলা নাম</label><input value="${d.bn || ""}" data-df="bn"></div>
+            </div>
+            <div><label>বিবরণ</label><input value="${d.d || ""}" data-df="d"></div>
+            <div class="card-foot">
+              <button type="button" class="btn gold" data-save-dest="${i}">সেভ</button>
+              <button type="button" class="btn danger" data-del-dest="${i}">মুছুন</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      /* Posters */
+      $("#posterList").innerHTML = STATE.posters.map((p, i) => `
+        <div class="card">
+          <div class="card-thumb" style="background-image:url('${p.img}');height:210px"></div>
+          <div class="card-body">
+            <strong>${p.title}</strong>
+            <button type="button" class="btn danger" data-del-poster="${i}">পোস্টার মুছুন</button>
+          </div>
+        </div>
+      `).join("");
+
+      /* Custom Gallery */
+      $("#galList").innerHTML = STATE.gallery.map((g, i) => `
+        <div class="card">
+          <div class="card-thumb" style="background-image:url('${g.img}')"></div>
+          <div class="card-body">
+            <strong>${g.label}</strong>
+            <button type="button" class="btn danger" data-del-gal="${i}">ছবি মুছুন</button>
+          </div>
+        </div>
+      `).join("");
+
+      /* Reviews & FAQs */
+      $("#revList").innerHTML = STATE.reviews.map((r, i) => `
+        <div class="card"><div class="card-body">
+          <strong style="color:var(--gold)">${r.author}</strong>
+          <p style="font-size:0.86rem;color:var(--muted)">${r.text}</p>
+          <button type="button" class="btn danger" data-del-rev="${i}">মুছুন</button>
+        </div></div>
+      `).join("");
+
+      $("#faqList").innerHTML = STATE.faqs.map((f, i) => `
+        <div class="card"><div class="card-body">
+          <strong>${f.q}</strong>
+          <p style="font-size:0.86rem;color:var(--muted)">${f.a}</p>
+          <button type="button" class="btn danger" data-del-faq="${i}">মুছুন</button>
+        </div></div>
+      `).join("");
+
+      /* Config */
+      const c = STATE.config;
+      $("#cBrand").value = c.brand;
+      $("#cWa").value = c.whatsapp;
+      $("#cPhones").value = (c.phones || []).join(", ");
+      $("#cEmail").value = c.email;
+      $("#cFb").value = c.facebook;
+      $("#cPin").value = STATE.pin;
+      $("#cHTitle").value = c.heroTitle;
+      $("#cHHigh").value = c.heroHighlight;
+      $("#cAddr").value = c.address;
+      $("#cHDesc").value = c.heroDesc;
+    }
+
+    /* Inline edit & delete delegation */
+    document.addEventListener("click", e => {
+      const sp = e.target.closest("[data-save-pkg]");
+      if (sp) {
+        const i = Number(sp.dataset.savePkg);
+        const card = sp.closest("[data-pkg-i]");
+        STATE.packages[i].dest = card.querySelector('[data-pf="dest"]').value.trim();
+        STATE.packages[i].price = Number(card.querySelector('[data-pf="price"]').value) || 0;
+        STATE.packages[i].days = card.querySelector('[data-pf="days"]').value.trim();
+        STATE.packages[i].dates = card.querySelector('[data-pf="dates"]').value.trim();
+        STATE.packages[i].hl = card.querySelector('[data-pf="hl"]').value.split(",").map(s => s.trim()).filter(Boolean);
+        return persist("✅ প্যাকেজ ও প্রাইস আপডেট হয়েছে!");
+      }
+      const dp = e.target.closest("[data-del-pkg]");
+      if (dp) { STATE.packages.splice(Number(dp.dataset.delPkg), 1); return persist("🗑️ প্যাকেজ মুছে ফেলা হয়েছে"); }
+
+      const sd = e.target.closest("[data-save-dest]");
+      if (sd) {
+        const i = Number(sd.dataset.saveDest);
+        const card = sd.closest("[data-dest-i]");
+        STATE.destinations[i].n = card.querySelector('[data-df="n"]').value.trim();
+        STATE.destinations[i].bn = card.querySelector('[data-df="bn"]').value.trim();
+        STATE.destinations[i].d = card.querySelector('[data-df="d"]').value.trim();
+        return persist("✅ গন্তব্য আপডেট হয়েছে!");
+      }
+      const dd = e.target.closest("[data-del-dest]");
+      if (dd) { STATE.destinations.splice(Number(dd.dataset.delDest), 1); return persist("🗑️ গন্তব্য মুছে ফেলা হয়েছে"); }
+
+      const dps = e.target.closest("[data-del-poster]");
+      if (dps) { STATE.posters.splice(Number(dps.dataset.delPoster), 1); return persist("🗑️ পোস্টার মুছে ফেলা হয়েছে"); }
+
+      const dg = e.target.closest("[data-del-gal]");
+      if (dg) { STATE.gallery.splice(Number(dg.dataset.delGal), 1); return persist("🗑️ ছবি মুছে ফেলা হয়েছে"); }
+
+      const dr = e.target.closest("[data-del-rev]");
+      if (dr) { STATE.reviews.splice(Number(dr.dataset.delRev), 1); return persist("🗑️ রিভিউ মুছে ফেলা হয়েছে"); }
+
+      const df = e.target.closest("[data-del-faq]");
+      if (df) { STATE.faqs.splice(Number(df.dataset.delFaq), 1); return persist("🗑️ FAQ মুছে ফেলা হয়েছে"); }
+    });
+
+    /* Inline image replacement */
+    document.addEventListener("change", async e => {
+      const pi = e.target.closest("[data-pkg-img]");
+      if (pi && pi.files[0]) {
+        STATE.packages[Number(pi.dataset.pkgImg)].img = await CMS.compressImage(pi.files[0]);
+        return persist("📷 প্যাকেজের ছবি আপডেট হয়েছে!");
+      }
+      const di = e.target.closest("[data-dest-img]");
+      if (di && di.files[0]) {
+        STATE.destinations[Number(di.dataset.destImg)].img = await CMS.compressImage(di.files[0]);
+        return persist("📷 গন্তব্যের ছবি আপডেট হয়েছে!");
+      }
+    });
+
+    /* Add forms */
+    $("#addPkgForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const file = $("#npFile").files[0];
+      if (!file) return;
+      const img = await CMS.compressImage(file);
+      STATE.packages.unshift({
+        id: "P" + Date.now(),
+        type: $("#npType").value,
+        dest: $("#npDest").value.trim(),
+        price: Number($("#npPrice").value) || 2000,
+        days: $("#npDays").value.trim() || "Day Tour",
+        dates: $("#npDates").value.trim() || "প্রতি শুক্রবার",
+        date: new Date().toISOString().split("T")[0],
+        hl: ($("#npHl").value.trim() || "Transport, Meals & Guide").split(",").map(s => s.trim()).filter(Boolean),
+        img
+      });
+      e.target.reset();
+      persist("✅ নতুন প্যাকেজ যোগ হয়েছে!");
+    });
+
+    $("#addDestForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const file = $("#ndFile").files[0];
+      if (!file) return;
+      const img = await CMS.compressImage(file);
+      STATE.destinations.unshift({
+        id: "D" + Date.now(),
+        n: $("#ndName").value.trim(),
+        bn: $("#ndBn").value.trim(),
+        e: "✨",
+        cat: $("#ndCat").value,
+        d: $("#ndDesc").value.trim(),
+        img
+      });
+      e.target.reset();
+      persist("✅ নতুন গন্তব্য যোগ হয়েছে!");
+    });
+
+    $("#addPosterForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const file = $("#npsFile").files[0];
+      if (!file) return;
+      STATE.posters.unshift({ id: "PS" + Date.now(), title: $("#npsTitle").value.trim(), img: await CMS.compressImage(file), pkgId: null });
+      e.target.reset();
+      persist("✅ নতুন পোস্টার আপলোড হয়েছে!");
+    });
+
+    $("#addGalForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const file = $("#ngFile").files[0];
+      if (!file) return;
+      STATE.gallery.unshift({ id: "G" + Date.now(), label: $("#ngLabel").value.trim(), img: await CMS.compressImage(file) });
+      e.target.reset();
+      persist("✅ গ্যালারিতে ছবি যোগ হয়েছে!");
+    });
+
+    $("#addRevForm").addEventListener("submit", e => {
+      e.preventDefault();
+      STATE.reviews.unshift({ id: "R" + Date.now(), author: $("#nrAuthor").value.trim(), text: $("#nrText").value.trim() });
+      e.target.reset();
+      persist("✅ নতুন রিভিউ যোগ হয়েছে!");
+    });
+
+    $("#addFaqForm").addEventListener("submit", e => {
+      e.preventDefault();
+      STATE.faqs.unshift({ id: "F" + Date.now(), q: $("#nfQ").value.trim(), a: $("#nfA").value.trim() });
+      e.target.reset();
+      persist("✅ নতুন FAQ যোগ হয়েছে!");
+    });
+
+    $("#cfgForm").addEventListener("submit", e => {
+      e.preventDefault();
+      STATE.config.brand = $("#cBrand").value.trim() || STATE.config.brand;
+      STATE.config.whatsapp = $("#cWa").value.trim();
+      STATE.config.phones = $("#cPhones").value.split(",").map(s => s.trim()).filter(Boolean);
+      STATE.config.email = $("#cEmail").value.trim();
+      STATE.config.facebook = $("#cFb").value.trim();
+      STATE.config.heroTitle = $("#cHTitle").value.trim();
+      STATE.config.heroHighlight = $("#cHHigh").value.trim();
+      STATE.config.address = $("#cAddr").value.trim();
+      STATE.config.heroDesc = $("#cHDesc").value.trim();
+      if ($("#cPin").value.trim()) STATE.pin = $("#cPin").value.trim();
+      persist("✅ ওয়েবসাইট সেটিংস সেভ হয়েছে!");
+    });
+  </script>
+</body>
+</html>
